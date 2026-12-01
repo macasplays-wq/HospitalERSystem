@@ -67,7 +67,27 @@ namespace HospitalERSystem
 
         public bool Remove(TKey key)
         {
-            // TODO
+            int index = GetIndex(key);
+            Node? current = buckets[index];
+            Node? previous = null;
+            while (current != null)
+            {
+                if (current.Key.Equals(key))
+                {
+                     if (previous == null)
+                    {
+                        buckets[index] = current.Next;
+                    }
+                    else
+                    {
+                        previous.Next = current.Next;
+                    }           
+                     count--;
+                     return true;
+                }
+                previous = current;
+                current = current.Next;
+            }
             return false;
         }
     }
