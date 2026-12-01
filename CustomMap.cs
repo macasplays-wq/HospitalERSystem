@@ -24,12 +24,28 @@ namespace HospitalERSystem
         {
             // TODO: use key.GetHashCode(), make sure it is never negative
             // (hint: hash & 0x7FFFFFFF), then % buckets.Length
-            return 0;
+            int hash = key.GetHashCode();
+            hash = hash & 0x7FFFFFFF;
+            return hash % buckets.Length;
         }
 
         public void Put(TKey key, TValue value)
         {
-            // TODO
+            int index = GetIndex(key);
+            Node? current = buckets[index];
+            while (current != null)
+        {
+            if (current.Key.Equals(key))
+        {
+            current.Value = value;
+            return;
+        }
+        current = current.Next;
+    }
+    Node newNode = new Node(key, value);
+    newNode.Next = buckets[index];
+    buckets[index] = newNode;
+    count++;
         }
 
         public bool TryGet(TKey key, out TValue value)
