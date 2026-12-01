@@ -7,6 +7,20 @@ namespace HospitalERSystem
     {
         static void Main(string[] args)
         {
+            var map = new CustomMap<int, Patient>();
+map.Put(101, new Patient(101, "Ana", 2, "Asthma"));
+map.Put(117, new Patient(117, "Ben", 1, "None"));
+map.Put(101, new Patient(101, "Ana Cruz", 2, "Asthma"));
+Console.WriteLine("Count: " + map.Count);
+if (map.TryGet(101, out Patient p))
+{
+    Console.WriteLine("Found 101: " + p.Name);
+}
+Console.WriteLine("Found 999? " + map.TryGet(999, out _));
+map.Remove(101);
+Console.WriteLine("Count after remove: " + map.Count);
+Console.WriteLine("117 still there? " + map.TryGet(117, out _));
+Console.ReadKey();
             bool running = true;
 
             while (running)
