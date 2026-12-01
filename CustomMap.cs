@@ -50,7 +50,17 @@ namespace HospitalERSystem
 
         public bool TryGet(TKey key, out TValue value)
         {
-            // TODO
+            int index = GetIndex(key);
+            Node? current = buckets[index];
+            while (current != null)
+            {
+                if (current.Key.Equals(key))
+                {
+                    value = current.Value;
+                    return true;
+                }
+                current = current.Next;
+            }
             value = default!;
             return false;
         }
