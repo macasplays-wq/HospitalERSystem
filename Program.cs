@@ -5,22 +5,10 @@ namespace HospitalERSystem
 {
     class Program
     {
+        static CustomMap<int, Patient> patientMap = new CustomMap<int, Patient>();
         static void Main(string[] args)
         {
-            var map = new CustomMap<int, Patient>();
-map.Put(101, new Patient(101, "Ana", 2, "Asthma"));
-map.Put(117, new Patient(117, "Ben", 1, "None"));
-map.Put(101, new Patient(101, "Ana Cruz", 2, "Asthma"));
-Console.WriteLine("Count: " + map.Count);
-if (map.TryGet(101, out Patient p))
-{
-    Console.WriteLine("Found 101: " + p.Name);
-}
-Console.WriteLine("Found 999? " + map.TryGet(999, out _));
-map.Remove(101);
-Console.WriteLine("Count after remove: " + map.Count);
-Console.WriteLine("117 still there? " + map.TryGet(117, out _));
-Console.ReadKey();
+
             bool running = true;
 
             while (running)
@@ -45,9 +33,32 @@ Console.ReadKey();
                 switch (choice)
                 {
                     case "1":
-                        Console.WriteLine("Patient registration selected.");
-                        break;
-
+                        {
+                            Console.Write("Enter Patient ID: ");
+                            if (!int.TryParse(Console.ReadLine(), out int id))
+                            {
+                                Console.WriteLine("Invalid ID. Numbers only.");
+                                break;
+                            }
+                            if (patientMap.TryGet(id, out _))
+                            {
+                                Console.WriteLine("A patient with that ID already exists.");
+                                break;
+                            }
+                            Console.Write("Enter Name: ");
+                            string name = Console.ReadLine() ?? "";
+                            Console.Write("Enter Severity (1 = critical ... 5 = minor): ");
+                            if (!int.TryParse(Console.ReadLine(), out int severity) || severity < 1 || severity > 5)
+                            {
+                                Console.WriteLine("Invalid severity. Enter 1 to 5.");
+                                break;
+                            }
+                            Console.Write("Enter Medical History: ");
+                            string history = Console.ReadLine() ?? "";
+                            patientMap.Put(id, new Patient(id, name, severity, history));
+                            Console.WriteLine("Patient registered.");
+                            break;
+                        }
                     case "2":
                         Console.WriteLine("Emergency patient list selected.");
                         break;
