@@ -72,8 +72,27 @@ namespace HospitalERSystem
                         break;
 
                     case "5":
-                        Console.WriteLine("Medical records selected.");
-                        break;
+                        {
+                            Console.Write("Enter Patient ID: ");
+                            if (!int.TryParse(Console.ReadLine(), out int searchId))
+                            {
+                                Console.WriteLine("Invalid ID. Numbers only.");
+                                break;
+                            }
+                            if (patientMap.TryGet(searchId, out Patient found))
+                            {
+                                Console.WriteLine("--- Patient Record ---");
+                                Console.WriteLine("ID: " + found.PatientId);
+                                Console.WriteLine("Name: " + found.Name);
+                                Console.WriteLine("Severity: " + found.Severity);
+                                Console.WriteLine("History: " + found.MedicalHistory);
+                            }
+                            else
+                            {
+                                Console.WriteLine("No patient found with that ID.");
+                            }
+                            break;
+                        }
 
                     case "6":
                         Console.WriteLine("Patient identifiers selected.");
