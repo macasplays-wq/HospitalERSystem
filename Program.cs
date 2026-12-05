@@ -7,6 +7,7 @@ namespace HospitalERSystem
     {
         static CustomMap<int, Patient> patientMap = new CustomMap<int, Patient>();
         static CustomStack<Patient> actionLog = new CustomStack<Patient>();
+        static CustomQueue<Patient> outpatientQueue = new CustomQueue<Patient>();
         static void Main(string[] args)
         {
 
@@ -59,6 +60,11 @@ namespace HospitalERSystem
                             Patient newPatient = new Patient(id, name, severity, history);
                             patientMap.Put(id, newPatient);
                             actionLog.Push(newPatient);
+                            if (severity >= 4)
+                            {
+                                outpatientQueue.Enqueue(newPatient);
+                                Console.WriteLine("Added to the outpatient queue.");
+                            }
 
                             Console.WriteLine("Patient registered.");
                             break;
@@ -68,9 +74,41 @@ namespace HospitalERSystem
                         break;
 
                     case "3":
-                        Console.WriteLine("Outpatient queue selected.");
-                        break;
-                        
+                        {
+                            Console.WriteLine("Patients waiting: " + outpatientQueue.Count);
+                            Console.WriteLine("1. View next patient in line");
+                            Console.WriteLine("2. Call next patient");
+                            Console.Write("Choose: ");
+                            string? qChoice = Console.ReadLine();
+                            if (outpatientQueue.IsEmpty)
+                            {
+                                Console.WriteLine("The outpatient queue is empty.");
+                                break;
+                            }
+                            if (qChoice == "1")
+                            {
+                                Patient next = outpatientQueue.Peek();
+                                Console.WriteLine("Next in line: " + next.Name + " (ID " + next.PatientId + ")");
+                            }
+                            else if (qChoice == "2")
+                            {
+                                Patient called = outpatientQueue.Dequeue();
+                                if (patientMap.TryGet(called.PatientId, out _))
+                                {
+                                    Console.WriteLine("Now calling: " + called.Name + " (ID " + called.PatientId + ")");
+                                }
+                                else
+                                {
+                                    Console.WriteLine("Skipped " + called.Name + ": that registration was undone.");
+                                }
+                            }
+                            else
+                            {
+                                Console.WriteLine("Invalid choice.");
+                            }
+                            break;
+                        }
+
                     case "4":
                         {
                             Console.WriteLine("1. View latest action");

@@ -15,3 +15,7 @@
 | 11 | View Record | ID "abc" | Non-numeric ID | "Invalid ID" message | (what you saw) | No | None |
 | 12 | Build | Pasted option 5 code | Duplicate block after paste | Build succeeds | CS1003 and CS1022 errors | Yes | Deleted the extra copy of the code (lines 96 to 110) |
 | 13 | Editor | Opened Program.cs | Red errors CS0246 for Patient and CustomMap | No errors | Errors shown | Yes | File was unsaved and the error list was out of date. Pressed Ctrl + S and ran dotnet build |
+| 14 | CustomStack Push | Register a patient, then view action log | Item stored after Push | Shows the patient | "Action log is empty" | Yes | Moved items[top] = item and top++ out of the if-block |
+| 15 | Action Log | Choose option 4 with nothing registered | Stack underflow / empty | "The action log is empty." | Passed | No | None |
+| 16 | Action Log | Register 101 and 102, view latest | Peek | Shows 102 | Passed | No | None |
+| 17 | Action Log | Undo latest registration | Pop and Map.Remove | 102 removed, lookup says not found | Passed | No | None |
