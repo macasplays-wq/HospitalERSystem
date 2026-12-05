@@ -8,6 +8,23 @@ namespace HospitalERSystem
         static CustomMap<int, Patient> patientMap = new CustomMap<int, Patient>();
         static CustomStack<Patient> actionLog = new CustomStack<Patient>();
         static CustomQueue<Patient> outpatientQueue = new CustomQueue<Patient>();
+        static CustomPriorityQueue emergencyQueue = new CustomPriorityQueue();
+        static CustomSet<string> wardA = new CustomSet<string>();
+        static CustomSet<string> wardB = new CustomSet<string>();
+
+        static void PrintSet(string label, CustomSet<string> set)
+        {
+            Console.Write(label + ": { ");
+            for (int i = 0; i < set.Count; i++)
+            {
+                Console.Write(set.GetAt(i));
+                if (i < set.Count - 1)
+                {
+                    Console.Write(", ");
+                }
+            }
+            Console.WriteLine(" }");
+        }
         static void Main(string[] args)
         {
 
@@ -65,13 +82,50 @@ namespace HospitalERSystem
                                 outpatientQueue.Enqueue(newPatient);
                                 Console.WriteLine("Added to the outpatient queue.");
                             }
+                            else
+                            {
+                                emergencyQueue.Enqueue(newPatient);
+                                Console.WriteLine("Added to the emergency priority queue.");
+                            }
 
                             Console.WriteLine("Patient registered.");
                             break;
                         }
                     case "2":
-                        Console.WriteLine("Emergency patient list selected.");
-                        break;
+                        {
+                            Console.WriteLine("Emergency patients waiting: " + emergencyQueue.Count);
+                            Console.WriteLine("1. View most critical patient");
+                            Console.WriteLine("2. Treat most critical patient");
+                            Console.Write("Choose: ");
+                            string? eChoice = Console.ReadLine();
+                            if (emergencyQueue.IsEmpty)
+                            {
+                                Console.WriteLine("The emergency queue is empty.");
+                                break;
+                            }
+                            if (eChoice == "1")
+                            {
+                                Patient urgent = emergencyQueue.Peek();
+                                Console.WriteLine("Most critical: " + urgent.Name + " (ID " + urgent.PatientId + ", severity " + urgent.Severity + ")");
+                            }
+                            else if (eChoice == "2")
+                            {
+                                Patient treated = emergencyQueue.Dequeue();
+                                if (patientMap.TryGet(treated.PatientId, out _))
+                                {
+                                    Console.WriteLine("Now treating: " + treated.Name + " (ID " + treated.PatientId + ", severity " + treated.Severity + ")");
+                                }
+                                else
+                                {
+                                    Console.WriteLine("Skipped " + treated.Name + ": that registration was undone.");
+                                }
+                            }
+                            else
+                            {
+                                Console.WriteLine("Invalid choice.");
+                            }
+                            break;
+                        }
 
                     case "3":
                         {
@@ -162,8 +216,45 @@ namespace HospitalERSystem
                         }
 
                     case "6":
-                        Console.WriteLine("Patient identifiers selected.");
-                        break;
+                        {
+                            Console.WriteLine("1. Add license ID to Ward A");
+                            Console.WriteLine("2. Add license ID to Ward B");
+                            Console.WriteLine("3. Show Union, Intersection, Difference");
+                            Console.Write("Choose: ");
+                            string? setChoice = Console.ReadLine();
+                            if (setChoice == "1" || setChoice == "2")
+                            {
+                                Console.Write("Enter license ID: ");
+                                string licenseId = (Console.ReadLine() ?? "").Trim();
+                                if (licenseId == "")
+                                {
+                                    Console.WriteLine("License ID cannot be empty.");
+                                    break;
+                                }
+                                CustomSet<string> target = setChoice == "1" ? wardA : wardB;
+                                if (target.Add(licenseId))
+                                {
+                                    Console.WriteLine("License ID added.");
+                                }
+                                else
+                                {
+                                    Console.WriteLine("Duplicate: that license ID is already in this ward.");
+                                }
+                            }
+                            else if (setChoice == "3")
+                            {
+                                PrintSet("Ward A", wardA);
+                                PrintSet("Ward B", wardB);
+                                PrintSet("Union (all staff)", wardA.Union(wardB));
+                                PrintSet("Intersection (both wards)", wardA.Intersection(wardB));
+                                PrintSet("Difference (Ward A only)", wardA.Difference(wardB));
+                            }
+                            else
+                            {
+                                Console.WriteLine("Invalid choice.");
+                            }
+                            break;
+                        }
 
                     case "0":
                         running = false;
