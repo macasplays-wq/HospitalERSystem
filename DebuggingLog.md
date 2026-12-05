@@ -19,3 +19,8 @@
 | 15 | Action Log | Choose option 4 with nothing registered | Stack underflow / empty | "The action log is empty." | Passed | No | None |
 | 16 | Action Log | Register 101 and 102, view latest | Peek | Shows 102 | Passed | No | None |
 | 17 | Action Log | Undo latest registration | Pop and Map.Remove | 102 removed, lookup says not found | Passed | No | None |
+| 18 | Outpatient Queue | Register 201 (sev 4), 202 (sev 5), call next | FIFO order | 201 first | (what you saw) | (Yes/No) | (fix if any) |
+| 19 | Priority Queue | Register 301 (sev 3), 302 (sev 1), 303 (sev 2) | Priority order | 302, 303, 301 | (what you saw) | (Yes/No) | (fix if any) |
+| 20 | Priority Queue | Option 2 with nobody waiting | Underflow / empty | "The emergency queue is empty." | (what you saw) | (Yes/No) | (fix if any) |
+| 21 | Set | Add L1 to Ward A twice | Duplicate rejected | "Duplicate..." message | (what you saw) | (Yes/No) | (fix if any) |
+| 22 | Set | Ward A {L1,L2,L3}, Ward B {L2,L3,L4}, option 3 | Union / Intersection / Difference | {L1..L4}, {L2,L3}, {L1} | (what you saw) | (Yes/No) | (fix if any) |

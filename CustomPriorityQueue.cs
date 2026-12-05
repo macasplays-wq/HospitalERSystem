@@ -7,6 +7,7 @@ namespace HospitalERSystem
 
         public int Count => count;
         public bool IsEmpty => count == 0;
+        public bool UseRecursiveHeapify { get; set; } = false;
 
         public CustomPriorityQueue(int capacity = 4)
         {
@@ -26,7 +27,14 @@ namespace HospitalERSystem
                 heap = bigger;
             }
             heap[count] = patient;
-            HeapifyUp(count);
+            if (UseRecursiveHeapify)
+            {
+                HeapifyUpRecursive(count);
+            }
+            else
+            {
+                HeapifyUp(count);
+            }
             count++;
         }
 
@@ -94,6 +102,20 @@ namespace HospitalERSystem
             }
         }
 
+        private void HeapifyUpRecursive(int index)
+        {
+            if (index == 0)
+            {
+                return;
+            }
+            int parent = (index - 1) / 2;
+            if (heap[index].Severity >= heap[parent].Severity)
+            {
+                return;
+            }
+            Swap(index, parent);
+            HeapifyUpRecursive(parent);
+        }
         private void Swap(int a, int b)
         {
             Patient temp = heap[a];

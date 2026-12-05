@@ -43,6 +43,7 @@ namespace HospitalERSystem
                 Console.WriteLine("4. View Doctor's Action Log");
                 Console.WriteLine("5. View Patient Medical Records");
                 Console.WriteLine("6. Manage Patient Identifiers");
+                Console.WriteLine("7. Run Performance Profile");
                 Console.WriteLine("0. Exit");
                 Console.WriteLine("========================================");
 
@@ -256,6 +257,14 @@ namespace HospitalERSystem
                             break;
                         }
 
+                    case "7":
+                        {
+                            Console.WriteLine("Running profile, this may take a few seconds...");
+                            string profileOutput = Profiler.Run();
+                            Console.WriteLine(profileOutput);
+                            Console.WriteLine("Saved to profiling_log.txt");
+                            break;
+                        }
                     case "0":
                         running = false;
                         Console.WriteLine("Exiting Hospital ER System...");

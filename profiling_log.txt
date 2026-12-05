@@ -1,0 +1,19 @@
+=== PERFORMANCE PROFILE (milliseconds) ===
+
+[Test 1] Fibonacci: recursive vs iterative vs memoized
+n | Recursive | Iterative | Memoized
+20 | 0.1378 | 0.0003 | 0.0046
+30 | 8.8818 | 0.0003 | 0.0111
+35 | 99.0698 | 0.0003 | 0.0052
+
+[Test 2] Priority Queue: enqueue n patients, iterative vs recursive heapify-up
+n | Iterative | Recursive
+1000 | 0.1003 | 0.0921
+10000 | 0.9705 | 1.0274
+100000 | 35.8354 | 25.5702
+
+[Test 3] Time to insert n items into each ADT
+n | Stack Push | Queue Enqueue | Map Put+Get | Set Add
+1000 | 0.0111 | 0.0154 | 0.9429 | 26.4147
+5000 | 0.0619 | 0.0746 | 35.3367 | 90.9512
+10000 | 0.1211 | 0.1294 | 52.6341 | 302.0962
