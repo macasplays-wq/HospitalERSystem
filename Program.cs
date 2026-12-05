@@ -6,6 +6,7 @@ namespace HospitalERSystem
     class Program
     {
         static CustomMap<int, Patient> patientMap = new CustomMap<int, Patient>();
+        static CustomStack<Patient> actionLog = new CustomStack<Patient>();
         static void Main(string[] args)
         {
 
@@ -55,7 +56,10 @@ namespace HospitalERSystem
                             }
                             Console.Write("Enter Medical History: ");
                             string history = Console.ReadLine() ?? "";
-                            patientMap.Put(id, new Patient(id, name, severity, history));
+                            Patient newPatient = new Patient(id, name, severity, history);
+                            patientMap.Put(id, newPatient);
+                            actionLog.Push(newPatient);
+
                             Console.WriteLine("Patient registered.");
                             break;
                         }
@@ -66,10 +70,35 @@ namespace HospitalERSystem
                     case "3":
                         Console.WriteLine("Outpatient queue selected.");
                         break;
-
+                        
                     case "4":
-                        Console.WriteLine("Doctor's action log selected.");
-                        break;
+                        {
+                            Console.WriteLine("1. View latest action");
+                            Console.WriteLine("2. Undo latest registration");
+                            Console.Write("Choose: ");
+                            string? sub = Console.ReadLine();
+                            if (actionLog.IsEmpty)
+                            {
+                                Console.WriteLine("The action log is empty.");
+                                break;
+                            }
+                            if (sub == "1")
+                            {
+                                Patient last = actionLog.Peek();
+                                Console.WriteLine("Latest action: Registered " + last.Name + " (ID " + last.PatientId + ")");
+                            }
+                            else if (sub == "2")
+                            {
+                                Patient undone = actionLog.Pop();
+                                patientMap.Remove(undone.PatientId);
+                                Console.WriteLine("Undone: registration of " + undone.Name + " (ID " + undone.PatientId + ")");
+                            }
+                            else
+                            {
+                                Console.WriteLine("Invalid choice.");
+                            }
+                            break;
+                        }
 
                     case "5":
                         {
