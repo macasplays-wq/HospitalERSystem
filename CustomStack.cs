@@ -24,9 +24,9 @@ namespace HospitalERSystem
                     bigger[i] = items[i];
                 }
                 items = bigger;
-                items[top] = item;
-                top++;
             }
+            items[top] = item;
+            top++;
 
         }
 
